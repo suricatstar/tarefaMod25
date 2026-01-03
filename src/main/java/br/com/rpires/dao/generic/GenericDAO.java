@@ -1,4 +1,4 @@
-package br.com.rpires.dao.generic;
+package main.java.br.com.rpires.dao.generic;
 
 import java.io.Serializable;
 import java.lang.reflect.Field;
@@ -8,18 +8,19 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import anotacao.TipoChave;
-import br.com.rpires.dao.Persistente;
-import br.com.rpires.exceptions.TipoChaveNaoEncontradaException;
+import main.java.anotacao.TipoChave;
+import main.java.br.com.rpires.dao.Persistente;
+import main.java.br.com.rpires.exceptions.TipoChaveNaoEncontradaException;
 
 /**
  * @author rodrigo.pires
  *
- * Classe genérica que implementa interface genérica com os métodos de CRUD
+ *         Classe genérica que implementa interface genérica com os métodos de
+ *         CRUD
  */
-public abstract class GenericDAO<T extends Persistente, E extends Serializable> implements IGenericDAO<T,E> {
+public abstract class GenericDAO<T extends Persistente, E extends Serializable> implements IGenericDAO<T, E> {
 
-    //protected Map<Class, Map<Long, T>> map = new HashMap<>();
+    // protected Map<Class, Map<Long, T>> map = new HashMap<>();
 
     /**
      * Necessário utilizar Singleton para ter apenas um MAP no sistema
@@ -46,9 +47,9 @@ public abstract class GenericDAO<T extends Persistente, E extends Serializable> 
                     returnValue = (E) method.invoke(entity);
                     return returnValue;
                 } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-                    //Criar exception de negócio TipoChaveNaoEncontradaException
                     e.printStackTrace();
-                    throw new TipoChaveNaoEncontradaException("Chave principal do objeto " + entity.getClass() + " não encontrada", e);
+                    throw new TipoChaveNaoEncontradaException(
+                            "Chave principal do objeto " + entity.getClass() + " não encontrada", e);
                 }
             }
         }
@@ -57,12 +58,11 @@ public abstract class GenericDAO<T extends Persistente, E extends Serializable> 
             System.out.println("**** ERRO ****" + msg);
             throw new TipoChaveNaoEncontradaException(msg);
         }
-        return null;
     }
 
     @Override
     public Boolean cadastrar(T entity) throws TipoChaveNaoEncontradaException {
-        //Map<Long, T> mapaInterno = this.map.get(getTipoClasse());
+        // Map<Long, T> mapaInterno = this.map.get(getTipoClasse());
         Map<E, T> mapaInterno = getMapa();
         E chave = getChave(entity);
         if (mapaInterno.containsKey(chave)) {
@@ -73,18 +73,18 @@ public abstract class GenericDAO<T extends Persistente, E extends Serializable> 
         return true;
     }
 
-	private Map<E, T> getMapa() {
-		Map<E, T> mapaInterno = (Map<E, T>) this.singletonMap.getMap().get(getTipoClasse());
-		if (mapaInterno == null) {
-			mapaInterno = new HashMap<>();
-			this.singletonMap.getMap().put(getTipoClasse(), mapaInterno);
-		}
-		return mapaInterno;
-	}
+    private Map<E, T> getMapa() {
+        Map<E, T> mapaInterno = (Map<E, T>) this.singletonMap.getMap().get(getTipoClasse());
+        if (mapaInterno == null) {
+            mapaInterno = new HashMap<>();
+            this.singletonMap.getMap().put(getTipoClasse(), mapaInterno);
+        }
+        return mapaInterno;
+    }
 
     @Override
     public void excluir(E valor) {
-        //Map<Long, T> mapaInterno = this.map.get(getTipoClasse());
+        // Map<Long, T> mapaInterno = this.map.get(getTipoClasse());
         Map<E, T> mapaInterno = getMapa();
         T objetoCadastrado = mapaInterno.get(valor);
         if (objetoCadastrado != null) {
@@ -104,7 +104,7 @@ public abstract class GenericDAO<T extends Persistente, E extends Serializable> 
 
     @Override
     public T consultar(E valor) {
-        //Map<Long, T> mapaInterno = this.map.get(getTipoClasse());
+        // Map<Long, T> mapaInterno = this.map.get(getTipoClasse());
         Map<E, T> mapaInterno = getMapa();
         return mapaInterno.get(valor);
     }

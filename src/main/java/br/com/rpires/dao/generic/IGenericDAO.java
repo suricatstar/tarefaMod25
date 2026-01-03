@@ -32,8 +32,9 @@ public interface IGenericDAO <T extends Persistente, E extends Serializable> {
      *Método para alterar um registro no bando de dados.
      *
      * @param entity a ser atualizado
+     * @throws main.java.br.com.rpires.exceptions.TipoChaveNaoEncontradaException 
      */
-    public void alterar(T entity) throws TipoChaveNaoEncontradaException;
+    public void alterar(T entity) throws TipoChaveNaoEncontradaException, main.java.br.com.rpires.exceptions.TipoChaveNaoEncontradaException;
 
     /**
      * Método para consultar um registro no banco de dados
